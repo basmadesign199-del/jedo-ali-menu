@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071f3d">
+<title>منيو جدو علي - سي فود المظبوط</title>
+<style>
+:root {
+  --navy:#071f3d;
+  --navy2:#0a2c55;
+  --yellow:#ffc400;
+  --paper:#fffdf5;
+  --text:#0a2342;
+  --muted:#667085;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:linear-gradient(180deg,#ffd21d 0,#f9b900 340px,#f6f0df 340px,#f6f0df 100%);
+  color:var(--text);
+}
+.hero{
+  padding:20px 16px 18px;
+  text-align:center;
+}
+.logo-wrap{
+  max-width:390px;
+  margin:auto;
+  border-radius:28px;
+  overflow:hidden;
+  background:#000;
+  box-shadow:0 12px 30px rgba(0,0,0,.18);
+  border:3px solid rgba(255,255,255,.8);
+}
+.logo-wrap img{width:100%;display:block}
+.tagline{
+  margin:14px 0 4px;
+  font-weight:800;
+  font-size:19px;
+  color:var(--navy);
+}
+.subtag{margin:0;color:#20344d;font-size:13px}
+.quick-actions{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  max-width:520px;
+  margin:16px auto 0;
+}
+.quick-actions a{
+  text-decoration:none;
+  background:var(--navy);
+  color:white;
+  border:2px solid var(--yellow);
+  border-radius:16px;
+  padding:11px 7px;
+  font-weight:800;
+  font-size:14px;
+}
+.category-nav{
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  gap:8px;
+  overflow:auto;
+  padding:10px 12px;
+  background:rgba(7,31,61,.97);
+  border-bottom:2px solid var(--yellow);
+  scrollbar-width:none;
+}
+.category-nav::-webkit-scrollbar{display:none}
+.category-nav a{
+  white-space:nowrap;
+  text-decoration:none;
+  background:white;
+  color:var(--navy);
+  padding:9px 14px;
+  border-radius:999px;
+  font-weight:800;
+  font-size:13px;
+}
+main{max-width:720px;margin:auto;padding:18px 12px 105px}
+.menu-section{scroll-margin-top:72px;margin:0 0 22px}
+.section-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 3px 10px;
+}
+.section-title:before,.section-title:after{
+  content:"";height:2px;background:var(--yellow);flex:1;
+}
+.section-title span{
+  background:var(--navy);
+  color:white;
+  border:2px solid var(--yellow);
+  border-radius:16px;
+  padding:9px 20px;
+  font-weight:900;
+  font-size:22px;
+  box-shadow:0 4px 12px rgba(7,31,61,.14);
+}
+.items{display:grid;gap:9px}
+.item-card{
+  background:rgba(255,255,255,.97);
+  border:2px solid var(--navy);
+  border-radius:16px;
+  min-height:78px;
+  padding:12px 13px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  box-shadow:0 5px 13px rgba(7,31,61,.08);
+}
+.item-main{flex:1}
+.item-card h3{margin:0 0 4px;font-size:18px;color:var(--navy)}
+.item-card p{margin:0;font-size:13px;line-height:1.65;color:#555}
+.price{
+  min-width:82px;
+  text-align:center;
+  color:var(--yellow);
+  background:var(--navy);
+  border-radius:13px;
+  padding:8px 8px 7px;
+  border:1px solid var(--yellow);
+}
+.price span{display:block;font-size:21px;font-weight:900;line-height:1}
+.price small{display:block;color:white;font-size:11px;margin-top:4px}
+.info-box{
+  max-width:720px;
+  margin:0 auto 30px;
+  padding:0 12px;
+}
+.info-inner{
+  background:var(--navy);
+  border:2px solid var(--yellow);
+  border-radius:20px;
+  color:white;
+  padding:15px;
+  text-align:center;
+  line-height:1.8;
+}
+.info-inner strong{color:var(--yellow)}
+.bottom-bar{
+  position:fixed;
+  right:10px;left:10px;bottom:10px;
+  z-index:30;
+  max-width:700px;margin:auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.bottom-bar a{
+  text-decoration:none;text-align:center;
+  padding:13px 10px;border-radius:15px;
+  font-weight:900;
+  box-shadow:0 7px 20px rgba(0,0,0,.2);
+}
+.call{background:var(--yellow);color:var(--navy);border:2px solid var(--navy)}
+.wa{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.note{
+  max-width:720px;margin:0 auto 16px;padding:0 12px;
+  color:#5f6670;font-size:12px;text-align:center;
+}
+@media(min-width:640px){
+  .items{grid-template-columns:1fr 1fr}
+  .hero{padding-top:30px}
+}
+
+.section-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 3px 10px;
+}
+.section-head .section-title{
+  flex:1;
+  margin:0;
+}
+.section-thumb{
+  width:92px;
+  height:68px;
+  flex:0 0 92px;
+  object-fit:cover;
+  border-radius:15px;
+  border:2px solid var(--navy);
+  box-shadow:0 4px 12px rgba(7,31,61,.14);
+  background:#fff;
+}
+@media(max-width:420px){
+  .section-thumb{width:82px;height:62px;flex-basis:82px}
+  .section-title span{font-size:19px;padding:8px 13px}
+}
+
+
+.special-visuals{
+ display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px;
+}
+.special-visuals img{
+ width:100%;height:125px;object-fit:cover;border-radius:15px;
+ border:2px solid var(--navy);background:#fff;
+}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="logo-wrap"><img src="logo.png" alt="جدو علي - سي فود المظبوط"></div>
+  <p class="tagline">سي فود المظبوط ⚓</p>
+  <p class="subtag">اختار قسمك وشوف الأصناف والأسعار بسهولة</p>
+
+  <div class="quick-actions">
+    <a href="tel:01128138899">📞 اتصال</a>
+    <a href="https://wa.me/201128138899" target="_blank" rel="noopener">💬 واتساب</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=505%20سيدي%20بشر%20تقاطع%20محمد%20نجيب%20مع%20طريق%20الجيش%20الإسكندرية" target="_blank" rel="noopener">📍 الموقع</a>
+  </div>
+</header>
+
+<nav class="category-nav"><a href="#s0">عروض الوجبات</a><a href="#s1">الطواجن</a><a href="#s2">الباستا</a><a href="#s3">الشوربة</a><a href="#s4">السندوتشات</a><a href="#s5">الأرز</a><a href="#s6">حواوشي الفارس</a><a href="#s7">المقبلات والسلطات</a><a href="#s8">المشروبات</a></nav>
+
+<main>
+
+    <section class="menu-section" id="s0">
+      <div class="section-head"><div class="section-title"><span>عروض الوجبات</span></div><img class="section-thumb" src="section_6.jpg" alt="عروض الوجبات" loading="lazy"></div><div class="special-visuals"><img src="section_4.jpg" alt="ملوخية جمبري" loading="lazy"><img src="section_5.jpg" alt="بطاطس جمبري" loading="lazy"></div>
+      <div class="items">
+        <article class="item-card">
+          <div class="item-main">
+            <h3>وجبة بلطي</h3>
+            <p>سمكة بلطي + أرز + شوربة + سلطة طحينة + مخلل</p>
+          </div>
+          <div class="price"><span>80</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>وجبة بوري</h3>
+            <p>سمكة بوري + أرز + شوربة + سلطة طحينة + مخلل</p>
+          </div>
+          <div class="price"><span>130</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>وجبة جمبري</h3>
+            <p>جمبري + أرز + شوربة + سلطة طحينة + مخلل</p>
+          </div>
+          <div class="price"><span>250</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>وجبة جدو علي</h3>
+            <p>سمكة من اختيارك + 4 جمبري + 4 سبيط + 2 فيليه + شوربة + طحينة + أرز + سلطة + مخلل</p>
+          </div>
+          <div class="price"><span>300</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>كابتن جدو</h3>
+            <p>برجر جمبري + بطاطس بوم فريت + بيبسي</p>
+          </div>
+          <div class="price"><span>149</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>بطاطس جمبري</h3>
+            <p>بطاطس بوم فريت مع جمبري</p>
+          </div>
+          <div class="price"><span>99</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>ملوخية جمبري</h3>
+            <p>ملوخية بالجمبري</p>
+          </div>
+          <div class="price"><span>130</span><small>جنيه</small></div>
+        </article>
+        </div>
+    </section>
+    
+    <section class="menu-section" id="s1">
+      <div class="section-head"><div class="section-title"><span>الطواجن</span></div><img class="section-thumb" src="section_8.jpg" alt="الطواجن" loading="lazy"></div>
+      <div class="items">
+        <article class="item-card">
+          <div class="item-main">
+            <h3>طاجن جمبري</h3>
+            <p>ريد صوص 250 ج • وايت صوص 290 ج</p>
+          </div>
+          <div class="price"><span>250–290</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>طاجن سبيط</h3>
+            <p>ريد صوص 250 ج • وايت صوص 290 ج</p>
+          </div>
+          <div class="price"><span>250–290</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>طاجن بطارخ</h3>
+            <p>ريد صوص 330 ج • وايت صوص 380 ج</p>
+          </div>
+          <div class="price"><span>330–380</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>طاجن الفارس</h3>
+            <p>جمبري + سبيط + فيليه • ريد صوص 280 ج • وايت صوص 270 ج</p>
+          </div>
+          <div class="price"><span>270–280</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>طاجن فيجارا جدو علي</h3>
+            <p>جمبري + بطارخ + بيض سبيط • ريد صوص 300 ج • وايت صوص 350 ج</p>
+          </div>
+          <div class="price"><span>300–350</span><small>جنيه</small></div>
+        </article>
+        </div>
+    </section>
+    
+    <section class="menu-section" id="s2">
+      <div class="section-head"><div class="section-title"><span>الباستا</span></div><img class="section-thumb" src="section_9.jpg" alt="الباستا" loading="lazy"></div>
+      <div class="items">
+        <article class="item-card">
+          <div class="item-main">
+            <h3>باستا جمبري</h3>
+            <p>ريد صوص 160 ج • وايت صوص 230 ج</p>
+          </div>
+          <div class="price"><span>160–230</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>باستا سي فود</h3>
+            <p>جمبري + سبيط + فيليه • ريد صوص 180 ج • وايت صوص 240 ج</p>
+          </div>
+          <div class="price"><span>180–240</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>باستا جدو علي</h3>
+            <p>جمبري + بطارخ + بيض سبيط • ريد صوص 250 ج • وايت صوص 300 ج</p>
+          </div>
+          <div class="price"><span>250–300</span><small>جنيه</small></div>
+        </article>
+        </div>
+    </section>
+    
+    <section class="menu-section" id="s3">
+      <div class="section-head"><div class="section-title"><span>الشوربة</span></div><img class="section-thumb" src="section_7.jpg" alt="الشوربة" loading="lazy"></div>
+      <div class="items">
+        <article class="item-card">
+          <div class="item-main">
+            <h3>شوربة سادة</h3>
+            
+          </div>
+          <div class="price"><span>15</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>شوربة جمبري</h3>
+            <p>ريد صوص</p>
+          </div>
+          <div class="price"><span>120</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>شوربة سي فود</h3>
+            <p>وايت صوص</p>
+          </div>
+          <div class="price"><span>200</span><small>جنيه</small></div>
+        </article>
+        </div>
+    </section>
+    
+    <section class="menu-section" id="s4">
+      <div class="section-head"><div class="section-title"><span>السندوتشات</span></div><img class="section-thumb" src="section_10.jpg" alt="السندوتشات" loading="lazy"></div>
+      <div class="items">
+        <article class="item-card">
+          <div class="item-main">
+            <h3>جمبري</h3>
+            <p>مقلي 110 ج • مشوي 130 ج • زبدة 140 ج</p>
+          </div>
+          <div class="price"><span>110–140</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>سبيط</h3>
+            <p>مقلي 110 ج • مشوي 130 ج • زبدة 140 ج</p>
+          </div>
+          <div class="price"><span>110–140</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>فيليه</h3>
+            <p>مقلي 90 ج • مشوي 100 ج • زبدة 110 ج</p>
+          </div>
+          <div class="price"><span>90–110</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>بيض سبيط</h3>
+            <p>مقلي 150 ج • مشوي 160 ج • زبدة 170 ج</p>
+          </div>
+          <div class="price"><span>150–170</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>بطارخ</h3>
+            <p>مقلي 170 ج • مشوي 160 ج • زبدة 200 ج</p>
+          </div>
+          <div class="price"><span>160–200</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>ميكس</h3>
+            <p>جمبري + سبيط + فيليه • مقلي 130 ج • مشوي 140 ج • زبدة 150 ج</p>
+          </div>
+          <div class="price"><span>130–150</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>فيجارا جدو علي</h3>
+            <p>جمبري + بطارخ + بيض سبيط • مقلي 190 ج • مشوي 170 ج • زبدة 220 ج</p>
+          </div>
+          <div class="price"><span>170–220</span><small>جنيه</small></div>
+        </article>
+        </div>
+    </section>
+    
+    <section class="menu-section" id="s5">
+      <div class="section-head"><div class="section-title"><span>الأرز</span></div><img class="section-thumb" src="section_3.jpg" alt="الأرز" loading="lazy"></div>
+      <div class="items">
+        <article class="item-card">
+          <div class="item-main">
+            <h3>أرز صيادية</h3>
+            
+          </div>
+          <div class="price"><span>30</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>أرز جمبري</h3>
+            <p>مقلي 160 ج • زبدة 180 ج</p>
+          </div>
+          <div class="price"><span>160–180</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>أرز جدو علي</h3>
+            <p>مقلي 220 ج • زبدة 250 ج</p>
+          </div>
+          <div class="price"><span>220–250</span><small>جنيه</small></div>
+        </article>
+        </div>
+    </section>
+    
+    <section class="menu-section" id="s6">
+      <div class="section-head"><div class="section-title"><span>حواوشي الفارس</span></div><img class="section-thumb" src="section_1.jpg" alt="حواوشي الفارس" loading="lazy"></div>
+      <div class="items">
+        <article class="item-card">
+          <div class="item-main">
+            <h3>حواوشي الفارس</h3>
+            <p>جمبري أو سي فود</p>
+          </div>
+          <div class="price"><span>100</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>عيش بالردة</h3>
+            <p>جمبري أو سبيط أو فيليه</p>
+          </div>
+          <div class="price"><span>75</span><small>جنيه</small></div>
+        </article>
+        </div>
+    </section>
+    
+    <section class="menu-section" id="s7">
+      <div class="section-head"><div class="section-title"><span>المقبلات والسلطات</span></div><img class="section-thumb" src="section_2.jpg" alt="المقبلات والسلطات" loading="lazy"></div>
+      <div class="items">
+        <article class="item-card">
+          <div class="item-main">
+            <h3>بسريا</h3>
+            
+          </div>
+          <div class="price"><span>30</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>سلطة بلدي</h3>
+            
+          </div>
+          <div class="price"><span>25</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>باذنجان مخلل</h3>
+            
+          </div>
+          <div class="price"><span>20</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>بنجر</h3>
+            
+          </div>
+          <div class="price"><span>15</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>مخلل</h3>
+            
+          </div>
+          <div class="price"><span>10</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>بطاطس بوم فريت</h3>
+            
+          </div>
+          <div class="price"><span>30</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>سيزر جمبري</h3>
+            
+          </div>
+          <div class="price"><span>100</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>بابا غنوج</h3>
+            
+          </div>
+          <div class="price"><span>20</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>طماطم شرقي</h3>
+            
+          </div>
+          <div class="price"><span>20</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>طحينة</h3>
+            
+          </div>
+          <div class="price"><span>15</span><small>جنيه</small></div>
+        </article>
+        </div>
+    </section>
+    
+    <section class="menu-section" id="s8">
+      <div class="section-title"><span>المشروبات</span></div>
+      <div class="items">
+        <article class="item-card">
+          <div class="item-main">
+            <h3>بيبسي</h3>
+            
+          </div>
+          <div class="price"><span>20</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>مياه صغيرة</h3>
+            
+          </div>
+          <div class="price"><span>10</span><small>جنيه</small></div>
+        </article>
+        
+        <article class="item-card">
+          <div class="item-main">
+            <h3>مياه كبيرة</h3>
+            
+          </div>
+          <div class="price"><span>15</span><small>جنيه</small></div>
+        </article>
+        </div>
+    </section>
+    
+</main>
+
+<div class="info-box">
+  <div class="info-inner">
+    <div><strong>العنوان:</strong> 505 سيدي بشر - تقاطع محمد نجيب مع طريق الجيش</div>
+    <div>بجوار كمال سعد - أسفل كوبري محمد نجيب - أمام الإشارة</div>
+    <div><strong>تليفون:</strong> 01128138899 - 5516331</div>
+  </div>
+</div>
+
+<p class="note">الأسعار المعروضة طبقًا للمنيو المرسل. يمكن تعديل أي صنف أو سعر لاحقًا بدون تغيير رابط الـ QR.</p>
+
+<div class="bottom-bar">
+  <a class="call" href="tel:01128138899">📞 اتصل الآن</a>
+  <a class="wa" href="https://wa.me/201128138899" target="_blank" rel="noopener">💬 واتساب</a>
+</div>
+</body>
+</html>
